@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Cart } from '../../../core/services/cart';
+import { CartService } from '../../../core/services/cart';
 import { } from '@angular/material';
 @Component({
   selector: 'app-navbar',
@@ -9,7 +9,7 @@ import { } from '@angular/material';
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  protected readonly cart = inject(Cart);
+  protected readonly cart = inject(CartService);
   protected readonly menuOpen = signal(false);
 
   protected readonly links = [

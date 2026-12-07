@@ -1,10 +1,8 @@
 import { Injectable, computed, signal } from "@angular/core";
 
 @Injectable({ providedIn: "root" })
-export class Cart {
-  private readonly items = signal<{ id: number; qty: number }[]>([
-    { id: 1, qty: 3 },
-  ]);
+export class CartService {
+  private readonly items = signal<{ id: number; qty: number }[]>([]);
 
   readonly count = computed(() =>
     this.items().reduce((sum, item) => sum + item.qty, 0),

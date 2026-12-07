@@ -1,0 +1,26 @@
+<h1 class="mb-6 text-2xl font-bold">محصولات</h1>
+
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  @for (p of products(); track p.id) {
+  <a
+    [routerLink]="['/products', p.id]"
+    class="overflow-hidden cursor-pointer rounded-xl border border-gray-200 bg-white shadow-sm"
+  >
+    <img [src]="p.image" [alt]="p.title" class="h-44 w-full object-cover" />
+    <div class="space-y-2 p-4">
+      <span class="text-xs text-gray-500">{{ p.category }}</span>
+      <h2 class="font-bold">{{ p.title }}</h2>
+      <p class="line-clamp-2 text-sm text-gray-600">{{ p.description }}</p>
+      <div class="flex items-center justify-between pt-2">
+        <span class="font-bold text-blue-600">{{ p.price | price }}</span>
+        <button
+          
+          class="rounded-lg bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
+        >
+          مشاهده محصول
+        </button>
+      </div>
+    </div>
+  </a>
+  }
+</div>
