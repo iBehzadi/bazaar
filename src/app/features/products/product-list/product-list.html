@@ -1,26 +1,111 @@
-<h1 class="mb-6 text-2xl font-bold">محصولات</h1>
 
-<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-  @for (p of products(); track p.id) {
-  <a
-    [routerLink]="['/products', p.id]"
-    class="overflow-hidden cursor-pointer rounded-xl border border-gray-200 bg-white shadow-sm"
-  >
-    <img [src]="p.image" [alt]="p.title" class="h-44 w-full object-cover" />
-    <div class="space-y-2 p-4">
-      <span class="text-xs text-gray-500">{{ p.category }}</span>
-      <h2 class="font-bold">{{ p.title }}</h2>
-      <p class="line-clamp-2 text-sm text-gray-600">{{ p.description }}</p>
-      <div class="flex items-center justify-between pt-2">
-        <span class="font-bold text-blue-600">{{ p.price | price }}</span>
-        <button
-          
-          class="rounded-lg bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
-        >
-          مشاهده محصول
-        </button>
-      </div>
+<section class="mx-auto w-full max-w-7xl px-3 py-6 sm:px-5 sm:py-10" dir="rtl">
+
+  <!-- Header -->
+  <div class="mb-6 flex items-center justify-between gap-3 sm:mb-8">
+
+    <div>
+      <h1 class="text-xl font-black text-gray-900 dark:text-white sm:text-3xl">
+        محصولات فروشگاه
+      </h1>
+      <p class="mt-1 text-xs text-gray-500 sm:text-sm">
+        محصولات مورد علاقه‌ات رو پیدا کن
+      </p>
     </div>
-  </a>
-  }
-</div>
+
+    <span class="shrink-0 rounded-full bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 sm:px-4 sm:text-sm">
+      {{ products().length }} محصول
+    </span>
+
+  </div>
+
+  <!-- Products Grid -->
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+
+    @for (p of products(); track p.id) {
+
+      <a
+        [routerLink]="['/products', p.id]"
+        class="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition duration-300 hover:border-blue-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 sm:rounded-2xl"
+      >
+
+        <!-- Image -->
+        <div class="relative flex h-36 items-center justify-center overflow-hidden bg-gray-50 p-3 dark:bg-gray-800 sm:h-48 sm:p-5 lg:h-52">
+
+          <img
+            [src]="p.image"
+            [alt]="p.title"
+            loading="lazy"
+            class="h-full w-full object-contain transition duration-300 group-hover:scale-105"
+          />
+
+          <span class="absolute right-2 top-2 max-w-[75%] truncate rounded-full bg-white/90 px-2 py-1 text-[10px] font-medium text-gray-600 shadow-sm dark:bg-gray-700 dark:text-gray-200 sm:right-3 sm:top-3 sm:px-3 sm:text-xs">
+            {{ p.category }}
+          </span>
+
+          @if (p.stock <= 0) {
+            <span class="absolute bottom-2 left-2 rounded-md bg-red-100 px-2 py-1 text-[10px] font-bold text-red-600 sm:bottom-3 sm:left-3 sm:text-xs">
+              ناموجود
+            </span>
+          }
+
+        </div>
+
+        <!-- Content -->
+        <div class="flex flex-1 flex-col p-3 sm:p-4">
+
+          <h2 class="mb-2 line-clamp-1 text-xs font-bold text-gray-900 group-hover:text-blue-600 dark:text-white sm:text-base">
+            {{ p.title }}
+          </h2>
+
+          <p class="mb-3 line-clamp-2 min-h-8 text-[10px] leading-5 text-gray-500 dark:text-gray-400 sm:min-h-10 sm:text-xs sm:leading-6">
+            {{ p.description }}
+          </p>
+
+          <!-- Rating -->
+          <div class="mb-3 flex items-center gap-1 text-[10px] sm:text-xs">
+            <span class="text-yellow-500">★</span>
+            <span class="font-bold text-gray-700 dark:text-gray-300">
+              {{ p.rating }}
+            </span>
+            <span class="text-gray-400">/ ۵</span>
+          </div>
+
+          <!-- Price -->
+          <div class="mt-auto border-t border-gray-100 pt-3 dark:border-gray-800">
+
+            <span class="mb-1 block text-[10px] text-gray-400 sm:text-xs">
+              قیمت محصول
+            </span>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+
+              <span class="text-xs font-black text-blue-600 dark:text-blue-400 sm:text-base">
+                {{ p.price | price }}
+              </span>
+
+              <span class="rounded-lg bg-blue-600 px-2 py-2 text-[10px] font-bold text-white transition group-hover:bg-blue-700 sm:px-3 sm:text-xs">
+                مشاهده ←
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </a>
+
+    } @empty {
+
+      <div class="col-span-full rounded-2xl border border-dashed border-gray-300 py-16 text-center dark:border-gray-700">
+        <div class="mb-3 text-4xl">📦</div>
+        <p class="font-bold text-gray-700 dark:text-gray-300">
+          محصولی پیدا نشد!
+        </p>
+      </div>
+
+    }
+
+  </div>
+</section>

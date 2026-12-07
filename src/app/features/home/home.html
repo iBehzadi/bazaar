@@ -1,7 +1,149 @@
-<section class="py-16 text-center">
-  <h1 class="mb-4 text-4xl font-bold">به فروشگاه ما خوش آمدید</h1>
-  <p class="mb-8 text-gray-600">بهترین محصولات با بهترین قیمت</p>
-  <a routerLink="/products" class="rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">
-    مشاهده محصولات
-  </a>
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-100 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950">
+
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+
+    <!-- Text -->
+    <div class="relative z-10 text-center md:text-right">
+
+      <span class="mb-6 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-medium text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">
+        ✨ تجربه خرید متفاوت
+      </span>
+
+      <h1 class="mb-6 text-4xl font-black leading-tight text-gray-900 dark:text-white md:text-6xl">
+        خرید هوشمندانه،
+        <span class="text-blue-600">زندگی بهتر</span>
+      </h1>
+
+      <p class="mb-8 max-w-lg text-base leading-8 text-gray-600 dark:text-gray-300 md:text-lg">
+        جدیدترین محصولات با کیفیت عالی و قیمت مناسب.
+        همین حالا محصولات مورد علاقه‌ات رو پیدا کن و از خرید لذت ببر.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4 md:justify-start">
+
+        <a
+          routerLink="/products"
+          class="rounded-xl bg-blue-600 px-8 py-4 font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
+        >
+          مشاهده محصولات
+          ←
+        </a>
+
+        <a
+          routerLink="/products"
+          class="rounded-xl border border-gray-300 px-8 py-4 font-bold text-gray-700 transition hover:bg-gray-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800"
+        >
+          شروع خرید
+        </a>
+
+      </div>
+
+      <div class="mt-10 flex justify-center gap-8 md:justify-start">
+        <div>
+          <p class="text-2xl font-black text-gray-900 dark:text-white">100٪</p>
+          <p class="text-sm text-gray-500">کیفیت محصولات</p>
+        </div>
+
+        <div class="h-12 w-px bg-gray-300 dark:bg-gray-700"></div>
+
+        <div>
+          <p class="text-2xl font-black text-gray-900 dark:text-white">24/7</p>
+          <p class="text-sm text-gray-500">خرید آنلاین</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hero Image -->
+    <div class="relative mx-auto w-full max-w-lg">
+
+      <div class="absolute inset-0 rounded-full bg-blue-400/20 blur-3xl"></div>
+
+      <div class="relative flex aspect-square items-center justify-center rounded-[3rem] bg-gradient-to-br from-blue-500 to-indigo-700 shadow-2xl shadow-blue-500/20">
+
+        <div class="absolute right-8 top-8 rounded-2xl bg-white/20 p-4 text-4xl backdrop-blur-md">
+          🛍️
+        </div>
+
+        <div class="text-center text-white">
+          <div class="mb-4 text-8xl md:text-9xl">🛒</div>
+          <p class="text-2xl font-black">Shopino</p>
+          <p class="mt-2 text-blue-100">انتخابی هوشمندانه</p>
+        </div>
+
+        <div class="absolute bottom-8 left-6 rounded-2xl bg-white px-5 py-3 text-gray-900 shadow-xl">
+          <p class="text-sm font-bold">خرید آسان و سریع</p>
+          <p class="text-xs text-gray-500">همین حالا شروع کن</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Benefits Section -->
+<section class="bg-white px-6 py-16 dark:bg-gray-900">
+
+  <div class="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+    <div class="rounded-2xl border border-gray-100 p-7 transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-800">
+      <div class="mb-4 text-4xl">🚚</div>
+      <h3 class="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+        ارسال سریع
+      </h3>
+      <p class="text-sm leading-7 text-gray-500 dark:text-gray-400">
+        سفارش خودت رو در سریع‌ترین زمان ممکن دریافت کن.
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-gray-100 p-7 transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-800">
+      <div class="mb-4 text-4xl">💎</div>
+      <h3 class="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+        کیفیت تضمین‌شده
+      </h3>
+      <p class="text-sm leading-7 text-gray-500 dark:text-gray-400">
+        محصولات باکیفیت برای یک خرید مطمئن.
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-gray-100 p-7 transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-800 sm:col-span-2 lg:col-span-1">
+      <div class="mb-4 text-4xl">💳</div>
+      <h3 class="mb-2 text-lg font-bold text-gray-900 dark:text-white">
+        پرداخت آسان
+      </h3>
+      <p class="text-sm leading-7 text-gray-500 dark:text-gray-400">
+        تجربه خرید ساده و راحت با فرایند پرداخت آسان.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CTA Section -->
+<section class="bg-gray-50 px-6 py-20 dark:bg-gray-950">
+
+  <div class="mx-auto max-w-5xl rounded-3xl bg-gradient-to-l from-blue-700 to-indigo-600 px-6 py-14 text-center shadow-xl md:px-12">
+
+    <h2 class="mb-4 text-3xl font-black text-white md:text-4xl">
+      آماده یک خرید جذاب هستی؟
+    </h2>
+
+    <p class="mb-8 text-blue-100">
+      همین حالا محصولات فروشگاه رو بررسی کن.
+    </p>
+
+    <a
+      routerLink="/products"
+      class="inline-block rounded-xl bg-white px-8 py-4 font-bold text-blue-700 transition hover:-translate-y-1 hover:bg-blue-50"
+    >
+      مشاهده فروشگاه
+    </a>
+
+  </div>
+
 </section>

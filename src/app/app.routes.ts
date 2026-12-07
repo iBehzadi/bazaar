@@ -23,5 +23,10 @@ export const routes: Routes = [
         (m) => m.ProductDetail,
       ),
   },
+  {
+    path: "about",
+    loadComponent: () =>
+      import("./features/about-us/about-us").then((m) => m.AboutUs),
+  },
   { path: "**", redirectTo: "" },
 ];
