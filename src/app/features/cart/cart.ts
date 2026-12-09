@@ -1,9 +1,14 @@
-import { Component } from "@angular/core";
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { CartService } from '../../core/services/cart';
+import { PricePipe } from '../../shared/pipes/price-pipe';
 
 @Component({
-  imports: [],
-  selector: "app-cart",
-  styleUrl: "./cart.css",
-  templateUrl: "./cart.html",
+  selector: 'app-cart',
+  imports: [RouterLink, PricePipe],
+  templateUrl: './cart.html',
+  styleUrl: './cart.css',
 })
-export class Cart {}
+export class Cart {
+  protected readonly cart = inject(CartService);
+}
