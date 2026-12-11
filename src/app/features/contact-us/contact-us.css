@@ -1,0 +1,28 @@
+.contact-blob {
+  animation: contact-float 9s ease-in-out infinite;
+}
+
+@keyframes contact-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.05);
+  }
+}
+
+.contact-fade {
+  animation: contact-fade-in 0.35s ease-out both;
+}
+
+@keyframes contact-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

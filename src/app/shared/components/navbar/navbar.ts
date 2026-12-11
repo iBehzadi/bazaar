@@ -11,10 +11,10 @@ import { } from '@angular/material';
 export class Navbar {
   protected readonly cart = inject(CartService);
   protected readonly menuOpen = signal(false);
-
   protected readonly links = [
     { label: 'خانه', path: '/' },
     { label: 'محصولات', path: '/products' },
+    { label: 'تماس با ما', path: '/contact' },
     { label: 'درباره ما', path: '/about' },
   ];
 
